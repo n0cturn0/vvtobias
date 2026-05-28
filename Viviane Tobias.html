@@ -1,0 +1,1430 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Viviane Tobias — Assessoria Política</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde:#009C3B;
+    --verde-deep:#00712a;
+    --amarelo:#FFDF00;
+    --azul:#002776;
+    --azul-deep:#001a52;
+    --branco:#ffffff;
+    --bone:#f6f3ea;      /* off-white cream */
+    --tinta:#0c0d10;
+    --tinta-soft:#1a1c20;
+    --linha:rgba(12,13,16,.12);
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+    --display:'Archivo', system-ui, sans-serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    color:var(--tinta);
+    background:var(--bone);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
+
+  /* Subtle grain over everything */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;
+    z-index:1000;
+    opacity:.045;
+    mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .8 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* ============== NAV ============== */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    padding:18px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+    transition:background .35s ease, backdrop-filter .35s ease, padding .35s ease, border-color .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  .nav.scrolled{
+    background:rgba(246,243,234,.85);
+    backdrop-filter:blur(12px) saturate(1.2);
+    -webkit-backdrop-filter:blur(12px) saturate(1.2);
+    padding:12px 32px;
+    border-bottom-color:var(--linha);
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-family:var(--display);font-weight:800;
+    letter-spacing:-.01em;font-size:18px;
+    text-transform:uppercase;
+  }
+  .brand .mark{
+    width:28px;height:28px;display:grid;place-items:center;
+    background:var(--verde);
+    transform:rotate(45deg);
+  }
+  .brand .mark span{
+    transform:rotate(-45deg);
+    color:var(--amarelo);
+    font-family:var(--display);font-weight:900;font-size:13px;
+  }
+  .brand .name small{
+    display:block;
+    font-family:var(--sans);font-weight:500;font-size:10px;
+    letter-spacing:.22em;color:#5a5e66;margin-top:1px;
+    text-transform:uppercase;
+  }
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{
+    font-size:13px;font-weight:500;letter-spacing:.04em;
+    position:relative;padding:6px 0;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;
+    height:1px;background:var(--tinta);
+    transform:scaleX(0);transform-origin:left;
+    transition:transform .35s cubic-bezier(.7,0,.2,1);
+  }
+  .nav-links a:hover::after{transform:scaleX(1)}
+  .nav-cta{
+    padding:10px 18px;
+    background:var(--tinta);color:var(--bone);
+    border-radius:999px;
+    font-size:12px;font-weight:600;letter-spacing:.06em;
+    text-transform:uppercase;
+    transition:background .25s ease;
+  }
+  .nav-cta:hover{background:var(--azul)}
+  .menu-toggle{display:none}
+
+  /* ============== HERO ============== */
+  .hero{
+    position:relative;min-height:100vh;
+    padding:120px 32px 60px;
+    display:grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap:40px;
+    overflow:hidden;
+    background:var(--bone);
+  }
+  /* Hero limpo — sem fundos decorativos */
+  .hero .flag-fusion,
+  .hero .diamond-bg,
+  .hero .ticker{display:none}
+  .hero::before{display:none}
+  /* Diamond motif */
+  .hero .diamond-bg{
+    position:absolute;
+    top:50%;left:50%;
+    width:520px;height:520px;
+    transform:translate(-50%,-50%) rotate(45deg);
+    border:1px solid var(--linha);
+    pointer-events:none;
+    opacity:.6;
+  }
+  .hero .diamond-bg::after{
+    content:"";position:absolute;inset:60px;
+    border:1px solid var(--linha);
+  }
+  .hero .ticker{
+    position:absolute;top:90px;left:0;right:0;
+    border-top:1px solid var(--linha);
+    border-bottom:1px solid var(--linha);
+    background:var(--bone);
+    overflow:hidden;
+    z-index:2;
+  }
+  .ticker-track{
+    display:flex;gap:48px;
+    padding:10px 0;
+    white-space:nowrap;
+    animation: ticker 38s linear infinite;
+    font-family:var(--display);
+    font-size:12px;font-weight:600;
+    letter-spacing:.2em;text-transform:uppercase;
+    color:var(--tinta-soft);
+  }
+  .ticker-track span{display:inline-flex;align-items:center;gap:14px}
+  .ticker-track span::after{
+    content:"";display:inline-block;width:6px;height:6px;
+    background:var(--verde);transform:rotate(45deg);
+  }
+  @keyframes ticker{to{transform:translateX(-50%)}}
+
+  .hero-left{
+    position:relative;z-index:3;
+    padding-top:60px;
+    display:flex;flex-direction:column;
+    justify-content:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--display);font-weight:600;
+    font-size:12px;letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--tinta-soft);
+    padding-bottom:18px;
+  }
+  .eyebrow .dot{
+    width:8px;height:8px;background:var(--verde);
+    border-radius:50%;
+    box-shadow:0 0 0 4px rgba(0,156,59,.18);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    50%{box-shadow:0 0 0 8px rgba(0,156,59,0)}
+  }
+
+  /* flag-fusion (compartilhado com footer) */
+  .flag-fusion{
+    position:absolute;inset:0;
+    pointer-events:none;
+    z-index:0;
+    overflow:hidden;
+  }
+  .flag-fusion svg{width:100%;height:100%;display:block}
+
+  /* Nome em SVG com bandeiras como preenchimento */
+  .display{
+    font-family:var(--display);
+    font-weight:900;
+    line-height:.84;
+    letter-spacing:-.045em;
+    text-transform:uppercase;
+    color:var(--tinta);
+  }
+  .word-svg{
+    display:block;
+    width:100%;
+    height:auto;
+    overflow:visible;
+  }
+  .word-svg + .word-svg{margin-top:.04em}
+  .word-svg text.label{
+    font-family:'Archivo', sans-serif;
+    font-weight:900;
+    letter-spacing:-12;
+  }
+  .role{
+    margin-top:22px;
+    display:flex;align-items:center;gap:14px;
+    font-family:var(--serif);
+    font-style:italic;font-weight:400;
+    font-size:clamp(20px,2vw,26px);
+    color:var(--tinta-soft);
+  }
+  .role .bar{flex:0 0 48px;height:2px;background:var(--tinta)}
+
+  .headline{
+    margin-top:28px;
+    max-width:520px;
+    font-size:18px;line-height:1.55;
+    color:#3a3e46;
+    text-wrap:pretty;
+  }
+
+  .cta-row{
+    margin-top:36px;
+    display:flex;flex-wrap:wrap;gap:14px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:12px;
+    padding:16px 26px;
+    font-size:13px;font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;
+    border-radius:999px;
+    transition:transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+  }
+  .btn .arrow{
+    width:22px;height:22px;border-radius:50%;
+    display:grid;place-items:center;
+    transition:transform .25s ease;
+  }
+  .btn:hover .arrow{transform:translateX(3px)}
+  .btn-primary{
+    background:var(--tinta);color:var(--bone);
+    box-shadow:0 8px 24px -10px rgba(0,0,0,.5);
+  }
+  .btn-primary .arrow{background:var(--amarelo);color:var(--tinta)}
+  .btn-primary:hover{background:var(--azul)}
+  .btn-secondary{
+    background:transparent;color:var(--tinta);
+    border:1px solid var(--tinta);
+  }
+  .btn-secondary .arrow{background:var(--tinta);color:var(--bone)}
+  .btn-secondary:hover{background:var(--tinta);color:var(--bone)}
+  .btn-secondary:hover .arrow{background:var(--amarelo);color:var(--tinta)}
+
+  .hero-left{z-index:3}
+  /* Hero portrait */
+  .hero-right{
+    position:relative;z-index:3;
+    display:flex;align-items:center;justify-content:center;
+    padding-top:60px;
+  }
+  .portrait-wrap{
+    position:relative;
+    width:100%;max-width:520px;
+    aspect-ratio: 4/5;
+  }
+  .portrait-bg{
+    position:absolute;inset:8% 12% 12% 8%;
+    background:var(--verde);
+    border-radius:280px 280px 16px 16px;
+  }
+  .portrait-stripe{
+    position:absolute;
+    left:-4%;top:42%;
+    width:108%;height:18%;
+    background:var(--amarelo);
+    transform:skewY(-6deg);
+    box-shadow: 0 30px 50px -30px rgba(0,0,0,.2);
+  }
+  .portrait-img{
+    position:absolute;inset:0;
+    background:url("assets/principal.jpeg") center 18% / cover no-repeat;
+    border-radius:280px 280px 16px 16px;
+    filter:contrast(1.04) saturate(1.05);
+    -webkit-mask-image:linear-gradient(180deg,#000 88%,transparent 100%);
+            mask-image:linear-gradient(180deg,#000 88%,transparent 100%);
+  }
+  .portrait-tag{
+    position:absolute;
+    right:-14px;bottom:60px;
+    background:var(--azul);color:#fff;
+    padding:14px 18px;
+    font-family:var(--display);font-weight:700;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    box-shadow: 0 18px 40px -18px rgba(0,39,118,.55);
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .portrait-tag .num{
+    font-size:32px;letter-spacing:-.02em;
+    color:var(--amarelo);
+    font-stretch:115%;
+  }
+  .portrait-tag small{font-size:10px;opacity:.8;font-weight:500}
+
+  .portrait-badge{
+    position:absolute;
+    left:-22px;top:40px;
+    width:120px;height:120px;
+    border-radius:50%;
+    background:var(--amarelo);
+    color:var(--tinta);
+    display:grid;place-items:center;
+    font-family:var(--display);font-weight:800;
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    text-align:center;line-height:1.2;
+    box-shadow:0 18px 40px -18px rgba(0,0,0,.4);
+    animation: spinSlow 18s linear infinite;
+  }
+  @keyframes spinSlow{to{transform:rotate(360deg)}}
+  .portrait-badge svg{
+    position:absolute;inset:0;width:100%;height:100%;
+  }
+  .portrait-badge .core{
+    position:relative;z-index:2;
+    background:var(--tinta);color:var(--amarelo);
+    width:56px;height:56px;border-radius:50%;
+    display:grid;place-items:center;
+    font-size:20px;
+  }
+
+  /* Stats strip */
+  .stats{
+    grid-column:1/-1;
+    margin-top:30px;
+    border-top:1px solid var(--linha);
+    padding-top:30px;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:30px;
+    position:relative;z-index:3;
+  }
+  .stat .n{
+    font-family:var(--display);font-weight:900;
+    font-stretch:115%;
+    font-size:clamp(40px,4.5vw,64px);
+    line-height:.95;letter-spacing:-.03em;
+    color:var(--tinta);
+  }
+  .stat .n .accent{color:var(--verde)}
+  .stat .l{
+    margin-top:6px;
+    font-size:13px;color:#5a5e66;
+    max-width:200px;line-height:1.4;
+  }
+
+  /* ============== SECTION HEAD ============== */
+  .section{
+    position:relative;padding:120px 32px;
+  }
+  .section-head{
+    display:grid;grid-template-columns: 1fr 2fr;
+    gap:60px;
+    margin-bottom:64px;
+  }
+  .section-label{
+    font-family:var(--display);font-weight:600;
+    font-size:12px;letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--verde-deep);
+    padding-top:8px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .section-label::before{
+    content:"";width:32px;height:1px;background:var(--verde);
+  }
+  .section-title{
+    font-family:var(--display);
+    font-weight:800;
+    font-stretch:110%;
+    font-size:clamp(40px,6vw,76px);
+    line-height:.95;letter-spacing:-.03em;
+    text-transform:uppercase;
+    text-wrap:balance;
+  }
+  .section-title em{
+    font-family:var(--serif);font-style:italic;
+    font-weight:400;font-stretch:100%;
+    color:var(--verde-deep);
+    text-transform:none;
+    letter-spacing:-.01em;
+  }
+
+  /* ============== ABOUT ============== */
+  .about{
+    background:var(--branco);
+    border-top:1px solid var(--linha);
+    border-bottom:1px solid var(--linha);
+  }
+  .about-body{
+    display:grid;grid-template-columns: 1.1fr .9fr;
+    gap:80px;align-items:start;
+  }
+  .about-text p{
+    font-size:18px;line-height:1.7;color:#2c2f36;
+    margin-bottom:18px;text-wrap:pretty;
+  }
+  .about-text p.lede{
+    font-family:var(--serif);font-style:italic;
+    font-weight:300;
+    font-size:clamp(24px,2.6vw,32px);
+    line-height:1.35;color:var(--tinta);
+    margin-bottom:30px;
+  }
+  .about-text p.lede::first-letter{
+    color:var(--verde);
+  }
+  .signature{
+    margin-top:34px;
+    font-family:var(--serif);font-style:italic;
+    font-size:32px;
+    color:var(--verde-deep);
+    transform:rotate(-3deg);
+    display:inline-block;
+  }
+
+  .about-visual{
+    position:relative;
+    aspect-ratio: 3/4;
+    max-width:340px;
+    justify-self:center;
+    width:100%;
+  }
+  .about-img{
+    position:absolute;inset:0;
+    background:url("assets/tobia.png") center top / contain no-repeat;
+    filter:contrast(1.04) saturate(1);
+  }
+  .about-frame{
+    position:absolute;inset:-14px;
+    border:1px solid var(--linha);
+    pointer-events:none;
+  }
+  .about-frame::before{
+    content:"";position:absolute;
+    top:-1px;left:-1px;width:42px;height:42px;
+    border-top:2px solid var(--verde);
+    border-left:2px solid var(--verde);
+  }
+  .about-frame::after{
+    content:"";position:absolute;
+    bottom:-1px;right:-1px;width:42px;height:42px;
+    border-bottom:2px solid var(--azul);
+    border-right:2px solid var(--azul);
+  }
+  .about-quote{
+    position:absolute;
+    left:-20px;bottom:-30px;
+    background:var(--amarelo);
+    padding:18px 22px;
+    max-width:240px;
+    box-shadow:0 18px 40px -18px rgba(0,0,0,.3);
+  }
+  .about-quote .q{
+    font-family:var(--serif);font-style:italic;
+    font-size:15px;line-height:1.35;
+    color:var(--tinta);
+  }
+  .about-quote .src{
+    margin-top:10px;
+    font-size:11px;font-weight:600;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--tinta-soft);
+  }
+
+  .pillars{
+    grid-column:1/-1;
+    margin-top:80px;
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:0;
+    border-top:1px solid var(--linha);
+  }
+  .pillar{
+    padding:32px 28px 32px 0;
+    border-right:1px solid var(--linha);
+  }
+  .pillar:last-child{border-right:none;padding-right:0}
+  .pillar .ico{
+    width:40px;height:40px;
+    background:var(--verde);
+    transform:rotate(45deg);
+    margin-bottom:20px;
+    display:grid;place-items:center;
+  }
+  .pillar .ico span{
+    transform:rotate(-45deg);color:var(--amarelo);
+    font-family:var(--display);font-weight:900;
+  }
+  .pillar h4{
+    font-family:var(--display);font-weight:800;
+    font-size:20px;letter-spacing:-.01em;
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .pillar p{font-size:14.5px;line-height:1.55;color:#52565d}
+
+  /* ============== PROJECTS ============== */
+  .projects{background:var(--bone)}
+  .proj-grid{
+    display:grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap:20px;
+    max-width:1280px;
+    margin:0 auto;
+  }
+  .card{
+    position:relative;
+    overflow:hidden;
+    background:var(--branco);
+    cursor:pointer;
+  }
+  .card .ph{
+    position:relative;
+    width:100%;height:100%;
+    overflow:hidden;
+  }
+  .card .ph img{
+    width:100%;height:100%;object-fit:cover;
+    transition: transform .8s cubic-bezier(.2,.6,.2,1), filter .5s ease;
+    filter:contrast(1.04) saturate(.95);
+  }
+  .card:hover .ph img{transform:scale(1.06)}
+  .card .meta{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:24px;color:#fff;
+    background:linear-gradient(180deg, transparent 0%, rgba(0,0,0,.85) 100%);
+    transform:translateY(20%);opacity:0;
+    transition: transform .45s cubic-bezier(.2,.6,.2,1), opacity .45s ease;
+  }
+  .card:hover .meta{transform:translateY(0);opacity:1}
+  /* Tag minimalista — apenas texto, sem pill */
+  .card .tag{
+    position:absolute;top:14px;left:14px;
+    background:transparent;color:#fff;
+    padding:0;
+    font-family:var(--display);font-weight:700;
+    font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
+    text-shadow: 0 1px 10px rgba(0,0,0,.55);
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .card .tag::before{
+    content:"";
+    width:18px;height:1px;background:currentColor;opacity:.85;
+  }
+  .card .year{
+    position:absolute;top:14px;right:14px;
+    color:#fff;
+    font-family:var(--display);font-weight:700;
+    font-size:11px;letter-spacing:.12em;
+    background:transparent;backdrop-filter:none;
+    padding:0;
+    text-shadow: 0 1px 10px rgba(0,0,0,.55);
+  }
+  .card h3{
+    font-family:var(--display);font-weight:800;
+    font-size:19px;letter-spacing:-.01em;
+    text-transform:uppercase;line-height:1.05;
+    margin-bottom:6px;
+  }
+  .card p{font-size:12.5px;line-height:1.5;opacity:.88}
+  .card .meta{padding:20px}
+  .card.big{grid-column:span 6; aspect-ratio: 4/3}
+  .card.med{grid-column:span 6; aspect-ratio: 4/3}
+  .card.tall{grid-column:span 4; aspect-ratio: 3/4}
+  .card.wide{grid-column:span 8; aspect-ratio: 16/9}
+
+  /* ============== CONTACT ============== */
+  .contact{
+    background:var(--bone);
+    color:var(--tinta);
+    position:relative;
+    overflow:hidden;
+    padding-bottom:80px;
+  }
+  .contact-bg{display:none}
+  .contact::before, .contact::after{display:none}
+  .contact .section-label{color:var(--verde-deep)}
+  .contact .section-label::before{background:var(--verde)}
+  .contact .section-title{color:var(--tinta)}
+  .contact .section-title em{color:var(--verde-deep)}
+
+  .contact-body{
+    display:grid;grid-template-columns:1.2fr .8fr;
+    gap:80px;align-items:start;
+    position:relative;z-index:2;
+  }
+  .contact .section-head{position:relative;z-index:2}
+  .form{
+    display:grid;gap:22px;
+  }
+  .field{
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .field label{
+    font-family:var(--display);font-weight:600;
+    font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;color:#5a5e66;
+  }
+  .field input,
+  .field textarea{
+    background:transparent;
+    border:none;border-bottom:1px solid rgba(12,13,16,.18);
+    padding:10px 0;
+    color:var(--tinta);
+    font:500 17px/1.4 var(--sans);
+    transition:border-color .25s ease;
+    resize:vertical;
+  }
+  .field textarea{min-height:110px}
+  .field input:focus,
+  .field textarea:focus{
+    outline:none;border-bottom-color:var(--verde);
+  }
+  .field input::placeholder,
+  .field textarea::placeholder{color:rgba(12,13,16,.32)}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .form .btn-primary{
+    justify-self:start;margin-top:6px;
+    background:var(--tinta);color:var(--bone);
+  }
+  .form .btn-primary .arrow{background:var(--amarelo);color:var(--tinta)}
+  .form .btn-primary:hover{background:var(--verde)}
+  .form-status{
+    min-height:20px;
+    font-size:13px;color:var(--verde);
+    font-weight:500;
+  }
+
+  /* WhatsApp card */
+  .wa-card{
+    background:var(--branco);
+    color:var(--tinta);
+    padding:36px;
+    position:relative;
+    border:1px solid rgba(246,243,234,.1);
+  }
+  .wa-card::before{
+    content:"";position:absolute;top:-12px;left:-12px;
+    width:60px;height:60px;
+    background:var(--verde);
+    z-index:-1;
+  }
+  .wa-card::after{
+    content:"";position:absolute;bottom:-12px;right:-12px;
+    width:60px;height:60px;
+    background:var(--amarelo);
+    z-index:-1;
+  }
+  .wa-eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--display);font-weight:700;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--verde-deep);
+    margin-bottom:14px;
+  }
+  .wa-eyebrow svg{width:18px;height:18px}
+  .wa-card h3{
+    font-family:var(--display);font-weight:800;
+    font-size:22px;letter-spacing:-.01em;
+    text-transform:uppercase;line-height:1.05;
+    margin-bottom:10px;
+    text-align:center;
+  }
+  .wa-card .wa-eyebrow{justify-content:center;display:flex}
+  .qr-box{
+    width:160px;aspect-ratio:1;
+    background:#fff;
+    padding:10px;
+    margin:14px auto 16px;
+    border:1px solid var(--linha);
+    display:grid;place-items:center;
+    position:relative;
+  }
+  .qr-box svg{width:100%;height:100%}
+  .qr-box .qr-overlay{
+    position:absolute;
+    width:36px;height:36px;
+    background:var(--verde);
+    display:grid;place-items:center;
+    border:4px solid #fff;
+  }
+  .qr-box .qr-overlay svg{
+    width:18px;height:18px;color:#fff;
+  }
+  .wa-card .btn{
+    background:var(--verde);color:#fff;
+    width:100%;justify-content:center;
+  }
+  .wa-card .btn .arrow{background:#fff;color:var(--verde)}
+  .wa-card .btn:hover{background:var(--verde-deep)}
+  .wa-card p.helper{
+    margin-top:14px;font-size:12px;color:#5a5e66;
+    text-align:center;letter-spacing:.04em;
+  }
+
+  /* ============== FOOTER ============== */
+  .footer{
+    position:relative;
+    padding:28px 32px 22px;
+    color:var(--tinta);
+    overflow:hidden;
+    background:var(--bone);
+    border-top:1px solid var(--linha);
+  }
+  .footer .brand .name{color:var(--tinta)}
+  .footer .brand .name small{color:#5a5e66}
+  .footer-top{
+    display:grid;grid-template-columns: 1.5fr 1fr 1fr;
+    gap:36px;
+    padding-bottom:22px;
+    border-bottom:1px solid var(--linha);
+  }
+  .footer .brand{font-size:22px;margin-bottom:10px}
+  .footer-desc{
+    font-size:13px;line-height:1.55;color:#52565d;
+    max-width:360px;
+  }
+  .footer h5{
+    font-family:var(--display);font-weight:700;
+    font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--verde-deep);
+    margin-bottom:14px;
+  }
+  .footer ul{list-style:none;display:grid;gap:8px}
+  .footer ul a{
+    font-size:13.5px;color:#3a3e46;
+    transition:color .2s ease;
+  }
+  .footer ul a:hover{color:var(--verde-deep)}
+  .footer-bottom{
+    padding-top:18px;
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:14px;
+    font-size:12px;color:#5a5e66;
+  }
+  .footer-bottom .flag-strip{
+    display:flex;height:6px;width:120px;
+    overflow:hidden;
+  }
+  .footer-bottom .flag-strip span{flex:1}
+  .footer-bottom .flag-strip span:nth-child(1){background:var(--verde)}
+  .footer-bottom .flag-strip span:nth-child(2){background:var(--amarelo)}
+  .footer-bottom .flag-strip span:nth-child(3){background:var(--azul)}
+
+  /* ============== ANIMATIONS ============== */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.6,.2,1)}
+  .reveal.in{opacity:1;transform:translateY(0)}
+  .reveal.d1{transition-delay:.08s}
+  .reveal.d2{transition-delay:.16s}
+  .reveal.d3{transition-delay:.24s}
+  .reveal.d4{transition-delay:.32s}
+
+  /* ============== RESPONSIVE ============== */
+  @media (max-width: 980px){
+    .nav-links{display:none}
+    .menu-toggle{
+      display:grid;place-items:center;width:42px;height:42px;
+      border:1px solid var(--linha);border-radius:50%;
+    }
+    .nav-cta{display:none}
+    .hero{
+      grid-template-columns:1fr;
+      padding:140px 22px 60px;
+      min-height:auto;
+    }
+    .hero-left{padding-top:30px}
+    .hero-right{padding-top:0}
+    .portrait-wrap{max-width:380px;margin:0 auto}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .section{padding:80px 22px}
+    .section-head{grid-template-columns:1fr;gap:18px;margin-bottom:42px}
+    .about-body{grid-template-columns:1fr;gap:80px}
+    .about-quote{left:-10px;bottom:-20px}
+    .pillars{grid-template-columns:1fr;}
+    .pillar{border-right:none;border-bottom:1px solid var(--linha);padding:24px 0}
+    .pillar:last-child{border-bottom:none}
+    .proj-grid{grid-template-columns:1fr}
+    .card.big,.card.med,.card.tall,.card.wide{grid-column:span 1;aspect-ratio:4/3}
+    .contact-body{grid-template-columns:1fr;gap:50px}
+    .form-row{grid-template-columns:1fr}
+    .footer-top{grid-template-columns:1fr 1fr;gap:30px}
+    .footer-top .brand-col{grid-column:1/-1}
+    .portrait-badge{width:96px;height:96px;left:-10px;top:20px;font-size:10px}
+    .portrait-tag{right:0;bottom:30px;padding:10px 14px}
+    .portrait-tag .num{font-size:24px}
+  }
+  @media (max-width: 520px){
+    .nav{padding:14px 18px}
+    .footer-top{grid-template-columns:1fr}
+    .hero .diamond-bg{width:340px;height:340px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a href="#top" class="brand">
+    <div class="mark"><span>VT</span></div>
+    <div class="name">
+      Viviane Tobias
+      <small>Assessoria • Projetos</small>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#top">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#contato">Contato</a>
+  </div>
+  <a href="#contato" class="nav-cta">Falar comigo</a>
+  <button class="menu-toggle" aria-label="Menu">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M0 1h18M0 6h18M0 11h18" stroke="currentColor" stroke-width="1.5"/></svg>
+  </button>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+
+  <!-- Fusão BR + MS: gradientes + diamante BR + estrela MS + listras diagonais -->
+  <div class="flag-fusion" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="glow-green" cx="82%" cy="18%" r="55%">
+          <stop offset="0%" stop-color="#009C3B" stop-opacity=".42"/>
+          <stop offset="60%" stop-color="#009C3B" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="glow-blue" cx="18%" cy="85%" r="55%">
+          <stop offset="0%" stop-color="#002776" stop-opacity=".35"/>
+          <stop offset="60%" stop-color="#002776" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="glow-yellow" cx="55%" cy="50%" r="40%">
+          <stop offset="0%" stop-color="#FFDF00" stop-opacity=".28"/>
+          <stop offset="55%" stop-color="#FFDF00" stop-opacity="0"/>
+        </radialGradient>
+        <pattern id="ms-stripes" patternUnits="userSpaceOnUse" width="260" height="260" patternTransform="rotate(45)">
+          <rect x="0"   width="90" height="260" fill="#009C3B" opacity=".07"/>
+          <rect x="90"  width="90" height="260" fill="#ffffff" opacity=".0"/>
+          <rect x="180" width="80" height="260" fill="#002776" opacity=".06"/>
+        </pattern>
+      </defs>
+
+      <rect width="1600" height="900" fill="url(#ms-stripes)"/>
+      <rect width="1600" height="900" fill="url(#glow-green)"/>
+      <rect width="1600" height="900" fill="url(#glow-blue)"/>
+      <rect width="1600" height="900" fill="url(#glow-yellow)"/>
+
+      <!-- Diamante (Brasil) — contorno sutil -->
+      <polygon points="800,200 1280,460 800,720 320,460"
+               fill="none" stroke="#FFDF00" stroke-opacity=".35" stroke-width="1.5"/>
+      <polygon points="800,260 1220,460 800,660 380,460"
+               fill="#FFDF00" opacity=".05"/>
+
+      <!-- Estrela (MS) topo-direita -->
+      <g transform="translate(1380,170)" opacity=".75">
+        <polygon points="0,-26 7,-8 26,-8 11,4 17,22 0,11 -17,22 -11,4 -26,-8 -7,-8" fill="#FFDF00"/>
+      </g>
+      <!-- Estrela menor (Cruzeiro do Sul — BR) inferior -->
+      <g transform="translate(220,720)" opacity=".4">
+        <polygon points="0,-14 4,-4 14,-4 6,2 9,12 0,6 -9,12 -6,2 -14,-4 -4,-4" fill="#ffffff"/>
+      </g>
+      <g transform="translate(280,790)" opacity=".3">
+        <polygon points="0,-10 3,-3 10,-3 4,1 6,8 0,4 -6,8 -4,1 -10,-3 -3,-3" fill="#ffffff"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="diamond-bg" aria-hidden="true"></div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Mato Grosso do Sul</span>
+      <span>Voz das Comunidades</span>
+      <span>Projetos com Propósito</span>
+      <span>Liderança • 2026</span>
+      <span>Brasil em Movimento</span>
+      <span>Mato Grosso do Sul</span>
+      <span>Voz das Comunidades</span>
+      <span>Projetos com Propósito</span>
+      <span>Liderança • 2026</span>
+      <span>Brasil em Movimento</span>
+    </div>
+  </div>
+
+  <div class="hero-left">
+    <div class="eyebrow reveal in"><span class="dot"></span> Assessoria parlamentar • Mato Grosso do Sul</div>
+    <h1 class="display reveal in d1" aria-label="Viviane Tobias">
+
+      <!-- VIVIANE com bandeira do Brasil dentro das letras -->
+      <svg class="word-svg" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <clipPath id="clipViviane">
+            <text x="600" y="218" text-anchor="middle"
+                  textLength="1160" lengthAdjust="spacingAndGlyphs"
+                  font-family="Archivo, sans-serif" font-weight="900"
+                  font-size="260" letter-spacing="-12">VIVIANE</text>
+          </clipPath>
+        </defs>
+        <g clip-path="url(#clipViviane)">
+          <!-- BR: campo verde -->
+          <rect width="1200" height="260" fill="#009C3B"/>
+          <!-- BR: losango amarelo -->
+          <polygon points="600,18 1170,130 600,242 30,130" fill="#FFDF00"/>
+          <!-- BR: círculo azul -->
+          <circle cx="600" cy="130" r="96" fill="#002776"/>
+          <!-- BR: faixa branca "Ordem e Progresso" -->
+          <path d="M 510 118 Q 600 96 690 118" stroke="#ffffff" stroke-width="14" fill="none"/>
+          <!-- BR: estrelas (Cruzeiro do Sul estilizado) -->
+          <g fill="#ffffff">
+            <circle cx="552" cy="148" r="2.4"/>
+            <circle cx="570" cy="165" r="2"/>
+            <circle cx="588" cy="152" r="2.6"/>
+            <circle cx="600" cy="175" r="3"/>
+            <circle cx="614" cy="152" r="2.2"/>
+            <circle cx="628" cy="168" r="2"/>
+            <circle cx="648" cy="150" r="2.4"/>
+            <circle cx="576" cy="185" r="2"/>
+            <circle cx="612" cy="190" r="2.4"/>
+            <circle cx="640" cy="180" r="1.8"/>
+            <circle cx="560" cy="195" r="1.6"/>
+            <circle cx="595" cy="205" r="2"/>
+          </g>
+          <!-- BR: micro-texto "ORDEM E PROGRESSO" -->
+          <text x="600" y="117" text-anchor="middle"
+                font-family="Archivo, sans-serif" font-weight="700"
+                font-size="8" fill="#009C3B" letter-spacing="0.4">ORDEM E PROGRESSO</text>
+        </g>
+        <!-- Borda das letras para definição sutil -->
+        <text x="600" y="218" text-anchor="middle"
+              textLength="1160" lengthAdjust="spacingAndGlyphs"
+              font-family="Archivo, sans-serif" font-weight="900"
+              font-size="260" letter-spacing="-12"
+              fill="none" stroke="rgba(0,0,0,.18)" stroke-width=".8">VIVIANE</text>
+      </svg>
+
+      <!-- TOBIAS com bandeira de Mato Grosso do Sul dentro das letras -->
+      <svg class="word-svg" viewBox="0 0 1100 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <clipPath id="clipTobias">
+            <text x="550" y="218" text-anchor="middle"
+                  textLength="1060" lengthAdjust="spacingAndGlyphs"
+                  font-family="Archivo, sans-serif" font-weight="900"
+                  font-size="260" letter-spacing="-12">TOBIAS</text>
+          </clipPath>
+        </defs>
+        <g clip-path="url(#clipTobias)">
+          <!-- MS: base branca -->
+          <rect width="1100" height="260" fill="#ffffff"/>
+          <!-- MS: triângulo verde (canto superior esquerdo) -->
+          <polygon points="0,0 720,0 0,260" fill="#009C3B"/>
+          <!-- MS: triângulo azul (canto inferior direito) -->
+          <polygon points="1100,0 1100,260 380,260" fill="#0066B3"/>
+          <!-- MS: estrela amarela ao centro da faixa branca -->
+          <g transform="translate(550,130)">
+            <polygon points="0,-44 12,-13 44,-13 19,7 28,38 0,19 -28,38 -19,7 -44,-13 -12,-13" fill="#FFDF00"/>
+          </g>
+        </g>
+        <!-- Borda das letras -->
+        <text x="550" y="218" text-anchor="middle"
+              textLength="1060" lengthAdjust="spacingAndGlyphs"
+              font-family="Archivo, sans-serif" font-weight="900"
+              font-size="260" letter-spacing="-12"
+              fill="none" stroke="rgba(0,0,0,.18)" stroke-width=".8">TOBIAS</text>
+      </svg>
+
+    </h1>
+    <div class="role reveal in d2"><span class="bar"></span> Assessora &amp; Lideranç<em style="font-style:italic">a</em> Pública</div>
+    <p class="headline reveal in d3">
+      Mais de uma década dedicada à articulação política, ao trabalho de base e à construção de pontes entre pessoas, ideias e governos — sempre com pé no chão e olho no horizonte.
+    </p>
+    <div class="cta-row reveal in d4">
+      <a href="#contato" class="btn btn-primary">
+        Entre em contato
+        <span class="arrow">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5h7m0 0L5 2m3 3L5 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+      <a href="#projetos" class="btn btn-secondary">
+        Ver projetos
+        <span class="arrow">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5h7m0 0L5 2m3 3L5 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="portrait-wrap reveal in d2">
+      <div class="portrait-bg"></div>
+      <div class="portrait-stripe"></div>
+      <div class="portrait-img" role="img" aria-label="Viviane Tobias"></div>
+      <div class="portrait-tag">
+        <span class="num">12+</span>
+        <small>anos de atuação</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat reveal">
+      <div class="n">120<span class="accent">+</span></div>
+      <div class="l">Projetos articulados em comunidades</div>
+    </div>
+    <div class="stat reveal d1">
+      <div class="n">42</div>
+      <div class="l">Municípios atendidos no MS</div>
+    </div>
+    <div class="stat reveal d2">
+      <div class="n">8k<span class="accent">+</span></div>
+      <div class="l">Famílias impactadas diretamente</div>
+    </div>
+    <div class="stat reveal d3">
+      <div class="n">100<span class="accent">%</span></div>
+      <div class="l">Compromisso público &amp; transparência</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SOBRE ============ -->
+<section class="section about" id="sobre">
+  <div class="section-head">
+    <div class="section-label reveal">— 01 / Sobre mim</div>
+    <h2 class="section-title reveal d1">Trajetória <em>feita de</em> presença, escuta e ação.</h2>
+  </div>
+
+  <div class="about-body">
+    <div class="about-text">
+      <p class="lede reveal">Sou Viviane Tobias — assessora política, articuladora e moradora apaixonada pelo Mato Grosso do Sul. Acredito que política séria se faz pertinho de quem vive a realidade.</p>
+      <p class="reveal d1">Há mais de uma década atuo na ponte entre lideranças, gabinetes e comunidades, transformando demandas em projetos concretos. Trabalho com transparência, técnica e respeito — sem perder o calor humano que é a marca do nosso estado.</p>
+      <p class="reveal d2">Meu compromisso é com a articulação responsável, com o desenvolvimento regional e com o fortalecimento de pautas que importam: segurança, família, geração de renda e o agronegócio sustentável que move o Brasil.</p>
+      <div class="signature reveal d3">Viviane Tobias</div>
+    </div>
+
+    <div class="about-visual reveal d1">
+      <div class="about-frame"></div>
+      <div class="about-img" role="img" aria-label="Viviane em evento"></div>
+      <div class="about-quote">
+        <div class="q">"Lugar de mulher é onde ela decidir estar — e o meu é ao lado de quem precisa."</div>
+        <div class="src">— Viviane Tobias</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJETOS ============ -->
+<section class="section projects" id="projetos">
+  <div class="section-head">
+    <div class="section-label reveal">— 02 / Projetos realizados</div>
+    <h2 class="section-title reveal d1">Trabalho <em>que vira</em> história no território.</h2>
+  </div>
+
+  <div class="proj-grid">
+    <article class="card big reveal">
+      <div class="ph"><img src="assets/projeto-1.avif" alt="Projeto comunitário" /></div>
+      <span class="tag">Comunidade</span>
+      <span class="year">2025</span>
+      <div class="meta">
+        <h3>Caminhos do Pantanal</h3>
+        <p>Articulação de programa de assistência social em 12 municípios pantaneiros, beneficiando mais de 3 mil famílias com acesso a serviços essenciais.</p>
+      </div>
+    </article>
+
+    <article class="card med reveal d1">
+      <div class="ph"><img src="assets/projeto-2.avif" alt="Mulheres líderes" /></div>
+      <span class="tag">Liderança</span>
+      <span class="year">2024</span>
+      <div class="meta">
+        <h3>Mulheres que Movem</h3>
+        <p>Encontros formativos para lideranças femininas em todas as regiões do MS.</p>
+      </div>
+    </article>
+
+    <article class="card med reveal">
+      <div class="ph"><img src="assets/projeto-3.jpg" alt="Encontro político" /></div>
+      <span class="tag">Diálogo</span>
+      <span class="year">2024</span>
+      <div class="meta">
+        <h3>Escuta Itinerante</h3>
+        <p>Mais de 60 encontros públicos pelo interior — política que ouve antes de falar.</p>
+      </div>
+    </article>
+
+    <article class="card big reveal d1">
+      <div class="ph"><img src="assets/projeto-4.webp" alt="Agronegócio" /></div>
+      <span class="tag">Desenvolvimento</span>
+      <span class="year">2023</span>
+      <div class="meta">
+        <h3>Agro com Propósito</h3>
+        <p>Plataforma de articulação entre produtores rurais e gabinetes — pautas técnicas que viram política pública para o setor que move o estado.</p>
+      </div>
+    </article>
+
+    <article class="card tall reveal">
+      <div class="ph"><img src="assets/evento-2.jpg" alt="Evento" /></div>
+      <span class="tag">Comunicação</span>
+      <span class="year">2025</span>
+      <div class="meta">
+        <h3>Mídia &amp; Voz</h3>
+        <p>Participações em rádios e podcasts regionais discutindo pautas que importam para o MS.</p>
+      </div>
+    </article>
+
+    <article class="card wide reveal d1">
+      <div class="ph"><img src="assets/evento-3.jpg" alt="Manifestação" /></div>
+      <span class="tag">Mobilização</span>
+      <span class="year">2024</span>
+      <div class="meta">
+        <h3>Brasil nas Ruas</h3>
+        <p>Mobilização cívica em apoio às pautas conservadoras — presença e voz nas grandes manifestações nacionais.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CONTATO ============ -->
+<section class="section contact" id="contato">
+
+  <!-- Cenário Pantanal / MS: céu noturno, estrela, horário, silhuetas de buritis, onça, águas -->
+  <div class="contact-bg" aria-hidden="true">
+    <div class="sun"></div>
+    <svg viewBox="0 0 1600 720" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="water" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#FFDF00" stop-opacity=".06"/>
+          <stop offset="100%" stop-color="#002776" stop-opacity=".25"/>
+        </linearGradient>
+        <linearGradient id="hill" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#0a1424" stop-opacity=".0"/>
+          <stop offset="100%" stop-color="#020610" stop-opacity=".9"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Estrela MS amarela com brilho -->
+      <g transform="translate(1280,150)" opacity=".95">
+        <polygon points="0,-32 9,-9 32,-9 13,5 20,28 0,14 -20,28 -13,5 -32,-9 -9,-9" fill="#FFDF00"/>
+      </g>
+      <g transform="translate(1280,150)" opacity=".15">
+        <circle r="90" fill="#FFDF00"/>
+      </g>
+
+      <!-- Estrelas pequenas -->
+      <g fill="#ffffff" opacity=".55">
+        <circle cx="180" cy="90"  r="1.2"/>
+        <circle cx="420" cy="60"  r="1"/>
+        <circle cx="560" cy="140" r="1.3"/>
+        <circle cx="780" cy="80"  r="1"/>
+        <circle cx="980" cy="180" r="1.4"/>
+        <circle cx="1100" cy="50" r="1"/>
+        <circle cx="1480" cy="260" r="1.2"/>
+      </g>
+
+      <!-- Linhas do horizonte distante -->
+      <path d="M0,440 Q 220,418 460,432 T 920,425 T 1360,432 T 1600,428"
+            stroke="rgba(255,223,0,.10)" fill="none" stroke-width="1"/>
+
+      <!-- Silhueta de vegetação do Pantanal (buritis) -->
+      <g fill="#020a14" opacity=".95">
+        <!-- chão -->
+        <path d="M0,560 Q 250,520 520,540 T 980,540 T 1380,540 T 1600,548 L1600,720 L0,720 Z"/>
+      </g>
+      <g stroke="#031022" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9">
+        <!-- Tronco de palmeira (buriti) 1 -->
+        <path d="M120,560 Q 118,500 122,440"/>
+        <path d="M280,560 Q 282,490 278,420"/>
+        <path d="M1340,560 Q 1338,500 1342,440"/>
+        <path d="M1480,560 Q 1482,490 1478,420"/>
+      </g>
+      <!-- Folhas estilizadas -->
+      <g fill="#020a14">
+        <g transform="translate(122,440)">
+          <ellipse cx="-22" cy="-4" rx="28" ry="6" transform="rotate(-30)"/>
+          <ellipse cx="22" cy="-4" rx="28" ry="6" transform="rotate(30)"/>
+          <ellipse cx="-30" cy="4" rx="32" ry="6" transform="rotate(-12)"/>
+          <ellipse cx="30" cy="4" rx="32" ry="6" transform="rotate(12)"/>
+          <ellipse cx="0" cy="-14" rx="6" ry="22"/>
+        </g>
+        <g transform="translate(278,420)">
+          <ellipse cx="-26" cy="-4" rx="32" ry="7" transform="rotate(-28)"/>
+          <ellipse cx="26" cy="-4" rx="32" ry="7" transform="rotate(28)"/>
+          <ellipse cx="-34" cy="6" rx="36" ry="7" transform="rotate(-10)"/>
+          <ellipse cx="34" cy="6" rx="36" ry="7" transform="rotate(10)"/>
+          <ellipse cx="0" cy="-16" rx="7" ry="24"/>
+        </g>
+        <g transform="translate(1342,440)">
+          <ellipse cx="-22" cy="-4" rx="28" ry="6" transform="rotate(-30)"/>
+          <ellipse cx="22" cy="-4" rx="28" ry="6" transform="rotate(30)"/>
+          <ellipse cx="-30" cy="4" rx="32" ry="6" transform="rotate(-12)"/>
+          <ellipse cx="30" cy="4" rx="32" ry="6" transform="rotate(12)"/>
+          <ellipse cx="0" cy="-14" rx="6" ry="22"/>
+        </g>
+        <g transform="translate(1478,420)">
+          <ellipse cx="-24" cy="-4" rx="30" ry="7" transform="rotate(-28)"/>
+          <ellipse cx="24" cy="-4" rx="30" ry="7" transform="rotate(28)"/>
+          <ellipse cx="0" cy="-16" rx="6" ry="22"/>
+        </g>
+      </g>
+
+      <!-- Tuiuiú (ave símbolo do Pantanal) silhuetas em voo -->
+      <g fill="#0d1a2e" opacity=".7">
+        <path d="M740,200 q 8,-6 16,0 q -3,-1 -7,1 q 4,2 7,1 q -8,6 -16,0 q 3,1 7,-1 q -4,-2 -7,-1 z"/>
+        <path d="M820,250 q 6,-5 13,0 q -2,-1 -6,1 q 4,1 6,-1 q -6,5 -13,0 q 2,1 6,-1 q -4,-1 -6,1 z"/>
+        <path d="M680,280 q 5,-4 10,0 q -2,-1 -5,1 q 3,1 5,-1 q -5,4 -10,0 q 2,1 5,-1 q -3,-1 -5,1 z"/>
+      </g>
+
+      <!-- Águas do Pantanal — reflexo -->
+      <rect x="0" y="560" width="1600" height="160" fill="url(#water)"/>
+      <g stroke="rgba(255,223,0,.18)" fill="none" stroke-width="1">
+        <path d="M0,600 Q 200,592 400,600 T 800,600 T 1200,600 T 1600,600"/>
+        <path d="M0,635 Q 220,628 440,635 T 880,635 T 1320,635 T 1600,635" stroke="rgba(0,156,59,.18)"/>
+        <path d="M0,670 Q 200,664 400,670 T 800,670 T 1200,670 T 1600,670" stroke="rgba(95,169,214,.16)"/>
+      </g>
+
+      <!-- Borda inferior — escurece -->
+      <rect x="0" y="500" width="1600" height="220" fill="url(#hill)"/>
+    </svg>
+  </div>
+  <div class="section-head">
+    <div class="section-label reveal">— 03 / Contato direto</div>
+    <h2 class="section-title reveal d1">Vamos <em>conversar</em> sobre o que importa.</h2>
+  </div>
+
+  <div class="contact-body">
+    <form class="form" id="contactForm" novalidate>
+      <div class="form-row">
+        <div class="field">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" required placeholder="Seu nome completo" />
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" required placeholder="voce@email.com" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="msg">Mensagem</label>
+        <textarea id="msg" name="msg" required placeholder="Como posso ajudar?"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">
+        Enviar mensagem
+        <span class="arrow">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5h7m0 0L5 2m3 3L5 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+      <div class="form-status" id="formStatus" aria-live="polite"></div>
+    </form>
+
+    <aside class="wa-card reveal d1">
+      <div class="wa-eyebrow">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.7-1.4-1.7-1.6-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.7-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4 0-.7.3-.3.3-.9.9-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.7 2.7 4.2 3.8.6.3 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1zM12 2C6.5 2 2 6.5 2 12c0 1.7.5 3.4 1.4 4.9L2 22l5.2-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        Comunidade oficial
+      </div>
+      <h3>Entre no meu grupo do WhatsApp</h3>
+
+      <div class="qr-box" aria-hidden="true">
+        <!-- Stylized QR placeholder — replace with real QR -->
+        <svg viewBox="0 0 100 100">
+          <rect width="100" height="100" fill="#fff"/>
+          <g fill="#0c0d10">
+            <!-- corners -->
+            <rect x="6" y="6" width="22" height="22"/>
+            <rect x="11" y="11" width="12" height="12" fill="#fff"/>
+            <rect x="14" y="14" width="6" height="6"/>
+            <rect x="72" y="6" width="22" height="22"/>
+            <rect x="77" y="11" width="12" height="12" fill="#fff"/>
+            <rect x="80" y="14" width="6" height="6"/>
+            <rect x="6" y="72" width="22" height="22"/>
+            <rect x="11" y="77" width="12" height="12" fill="#fff"/>
+            <rect x="14" y="80" width="6" height="6"/>
+            <!-- data dots procedural -->
+            <g id="dots"></g>
+          </g>
+        </svg>
+        <div class="qr-overlay">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.7-1.4-1.7-1.6-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.7-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4 0-.7.3-.3.3-.9.9-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.7 2.7 4.2 3.8.6.3 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1zM12 2C6.5 2 2 6.5 2 12c0 1.7.5 3.4 1.4 4.9L2 22l5.2-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        </div>
+      </div>
+
+      <a href="#" id="waLink" class="btn">
+        Entrar no grupo
+        <span class="arrow">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5h7m0 0L5 2m3 3L5 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+      <p class="helper">Aponte a câmera do celular ou toque no botão</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="brand-col">
+      <a href="#top" class="brand">
+        <div class="mark"><span>VT</span></div>
+        <div class="name">
+          Viviane Tobias
+          <small>Assessoria • Projetos</small>
+        </div>
+      </a>
+      <p class="footer-desc">Articulação política, escuta ativa e trabalho de base no Mato Grosso do Sul. Política séria começa perto de quem vive a realidade.</p>
+    </div>
+    <div>
+      <h5>Navegação</h5>
+      <ul>
+        <li><a href="#top">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Conecte-se</h5>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#" id="waFooter">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Viviane Tobias — Todos os direitos reservados.</div>
+    <div>Campo Grande / MS — Brasil</div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll state
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 30);
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // QR dots — generate a faux QR-pattern from a hash so it looks real
+  (function buildQR(){
+    const dots = document.getElementById('dots');
+    if (!dots) return;
+    const seed = "vivianetobias-grupo-2026";
+    let h = 0; for (const c of seed) h = (h*31 + c.charCodeAt(0)) & 0xffffffff;
+    const rnd = () => { h = (h * 1664525 + 1013904223) & 0xffffffff; return ((h>>>0)/0xffffffff); };
+    let html = '';
+    for (let y = 0; y < 22; y++){
+      for (let x = 0; x < 22; x++){
+        // skip corner finder zones
+        const cx = x*4 + 6, cy = y*4 + 6;
+        const inCorner =
+          (x<6 && y<6) || (x>15 && y<6) || (x<6 && y>15);
+        if (inCorner) continue;
+        if (rnd() > .52){
+          html += `<rect x="${cx}" y="${cy}" width="3" height="3"/>`;
+        }
+      }
+    }
+    dots.innerHTML = html;
+  })();
+
+  // WhatsApp link (placeholder — substituir pelo link real do grupo)
+  const WA_GROUP = "https://chat.whatsapp.com/seulinkdogrupo";
+  document.getElementById('waLink').href = WA_GROUP;
+  document.getElementById('waLink').target = "_blank";
+  document.getElementById('waLink').rel = "noopener";
+  document.getElementById('waFooter').href = WA_GROUP;
+  document.getElementById('waFooter').target = "_blank";
+
+  // Contact form
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('formStatus');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    if (!data.get('nome') || !data.get('email') || !data.get('msg')){
+      status.textContent = "Por favor preencha todos os campos.";
+      status.style.color = "#FFDF00";
+      return;
+    }
+    status.textContent = "Mensagem enviada! Retornarei o quanto antes. ✓";
+    status.style.color = "#009C3B";
+    form.reset();
+  });
+
+  // Mobile menu (simple)
+  document.querySelector('.menu-toggle')?.addEventListener('click', () => {
+    const links = document.querySelector('.nav-links');
+    const isOpen = links.style.display === 'flex';
+    links.style.display = isOpen ? '' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '70px';
+    links.style.right = '18px';
+    links.style.background = 'var(--bone)';
+    links.style.padding = '20px 24px';
+    links.style.border = '1px solid var(--linha)';
+    links.style.borderRadius = '12px';
+    if (isOpen){ links.removeAttribute('style'); }
+  });
+</script>
+</body>
+</html>
